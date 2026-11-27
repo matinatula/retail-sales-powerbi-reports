@@ -208,7 +208,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Running Total \\u2013 Units (CY vs PY)'"
+                  "Value": "'Running Total – Units (CY vs PY)'"
                 }
               }
             }

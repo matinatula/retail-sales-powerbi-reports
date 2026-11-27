@@ -88,7 +88,7 @@
               },
               "queryRef": "fact_sales.YoY Units Running Total",
               "nativeQueryRef": "YoY Run Tot",
-              "displayName": "YoY Run Tot"
+              "displayName": "YoY"
             },
             {
               "field": {
@@ -103,7 +103,7 @@
               },
               "queryRef": "fact_sales.YoY % Units Running Total",
               "nativeQueryRef": "YoY % Run Tot",
-              "displayName": "YoY % Run Tot"
+              "displayName": "YoY %"
             }
           ]
         }
@@ -188,6 +188,110 @@
             "metadata": "fact_sales.YoY % Units Running Total"
           }
         }
+      ],
+      "total": [
+        {
+          "properties": {
+            "totals": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "72D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_date.Calendar Date"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_sales.Units"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_sales.Units Running Total"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_sales.PY Units Running Total"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_sales.YoY Units Running Total"
+          }
+        },
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "88D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_sales.YoY % Units Running Total"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {}
+        }
       ]
     },
     "visualContainerObjects": {
@@ -204,7 +308,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Units \\u2013 Running Total'"
+                  "Value": "'Units – Running Total'"
                 }
               }
             }

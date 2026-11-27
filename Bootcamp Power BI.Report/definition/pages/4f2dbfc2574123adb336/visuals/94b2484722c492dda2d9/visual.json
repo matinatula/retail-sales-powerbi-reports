@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "94b2484722c492dda2d9",
   "position": {
-    "x": 25,
-    "y": 288,
+    "x": 26,
+    "y": 292,
     "z": 21000,
-    "height": 215,
+    "height": 212,
     "width": 1240,
     "tabOrder": 21000
   },
@@ -188,16 +188,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "dim_date"
+                    "Entity": "fact_sales"
                   }
                 },
-                "Property": "Week Label"
+                "Property": "PY Net Sales"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ]
       }
@@ -236,6 +236,13 @@
         {
           "properties": {
             "rowSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnSubtotals": {
               "expr": {
                 "Literal": {
                   "Value": "false"
@@ -375,7 +382,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "120D"
                 }
               }
             }
@@ -389,7 +396,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "110D"
                 }
               }
             }
@@ -403,7 +410,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "110D"
                 }
               }
             }
@@ -417,7 +424,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "170D"
                 }
               }
             }
@@ -431,7 +438,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "100D"
                 }
               }
             }
@@ -445,7 +452,7 @@
             "value": {
               "expr": {
                 "Literal": {
-                  "Value": "130D"
+                  "Value": "100D"
                 }
               }
             }

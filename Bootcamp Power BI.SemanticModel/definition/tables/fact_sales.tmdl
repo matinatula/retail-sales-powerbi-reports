@@ -224,6 +224,44 @@ table fact_sales
 	measure 'Net Sales YoY Color' = VAR _v = [Net Sales YoY] RETURN IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0, "#2E7D32", "#C62828" ) )
 		lineageTag: 50d53bb7-a1ff-44c8-a91d-76346eda3da6
 
+	measure 'Net Sales Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) )
+		formatString: \$#,0
+		lineageTag: ecdd8243-e047-4bc7-aeac-2b4a24c20372
+
+	measure 'PY Net Sales Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 VAR _py = CALCULATETABLE ( VALUES ( dim_date[PY Date] ), REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ), TREATAS ( _py, dim_date[Calendar Date] ) ) )
+		formatString: \$#,0
+		lineageTag: c302607d-e565-4b97-a8fb-4033bef7248e
+
+	measure 'YoY Net Sales Running Total' = IF ( ISBLANK ( [Net Sales Running Total] ) || ISBLANK ( [PY Net Sales Running Total] ), BLANK (), [Net Sales Running Total] - [PY Net Sales Running Total] )
+		formatString: \$#,0
+		lineageTag: 41ba6947-4244-41bc-9f53-f2dff34bec4b
+
+	measure 'YoY % Net Sales Running Total' = DIVIDE ( [YoY Net Sales Running Total], [PY Net Sales Running Total] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 68a120af-14cb-44bc-8abc-b4aec31dc045
+
+	measure 'Units Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Units], REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) )
+		formatString: #,0
+		lineageTag: ae44443e-3fd3-4bcd-bed1-d3e02a773870
+
+	measure 'PY Units Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 VAR _py = CALCULATETABLE ( VALUES ( dim_date[PY Date] ), REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Units], REMOVEFILTERS ( dim_date ), TREATAS ( _py, dim_date[Calendar Date] ) ) )
+		formatString: #,0
+		lineageTag: 4edc2b93-8965-44c2-9ce6-ec8c3a247ae7
+
+	measure 'YoY Units Running Total' = IF ( ISBLANK ( [Units Running Total] ) || ISBLANK ( [PY Units Running Total] ), BLANK (), [Units Running Total] - [PY Units Running Total] )
+		formatString: #,0
+		lineageTag: 94b32817-ea8c-462c-ab6a-31e0154a720b
+
+	measure 'YoY % Units Running Total' = DIVIDE ( [YoY Units Running Total], [PY Units Running Total] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 2aa16188-d720-4bfe-b1ec-7f53ca60b436
+
+	measure 'RT Net Sales YoY Color' = VAR _v = [YoY Net Sales Running Total] RETURN IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0, "#2E7D32", "#C62828" ) )
+		lineageTag: 98d9bbb7-fa99-4e61-9a9a-48e5987a22b8
+
+	measure 'RT Units YoY Color' = VAR _v = [YoY Units Running Total] RETURN IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0, "#2E7D32", "#C62828" ) )
+		lineageTag: 6b2d7931-1c86-457f-aa7d-45d480d1ea12
+
 	column 'Date Key'
 		dataType: int64
 		formatString: 0

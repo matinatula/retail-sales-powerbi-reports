@@ -135,6 +135,13 @@ table dim_date
 
 		annotation SummarizationSetBy = Automatic
 
+	column 'Day of Quarter' = VAR _d = dim_date[Calendar Date] RETURN DATEDIFF ( DATE ( YEAR ( _d ), 3 * QUARTER ( _d ) - 2, 1 ), _d, DAY ) + 1
+		formatString: 0
+		lineageTag: 83c04755-0459-4a68-9aa9-c7d81cd5530e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition dim_date = m
 		mode: import
 		source =

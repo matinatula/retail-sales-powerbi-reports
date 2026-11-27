@@ -247,15 +247,7 @@
       ],
       "values": [
         {
-          "properties": {
-            "alignment": {
-              "expr": {
-                "Literal": {
-                  "Value": "'Right'"
-                }
-              }
-            }
-          }
+          "properties": {}
         },
         {
           "properties": {
@@ -307,13 +299,6 @@
       "columnHeaders": [
         {
           "properties": {
-            "outline": {
-              "expr": {
-                "Literal": {
-                  "Value": "'BottomOnly'"
-                }
-              }
-            },
             "outlineColor": {
               "solid": {
                 "color": {

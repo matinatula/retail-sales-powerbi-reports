@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "54eaddcc6643caaf7721",
+  "displayName": "Running Total",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "3610982910baf4447267",
+      "target": "e817f3755e7c0a1fc409",
+      "type": "NoFilter"
+    },
+    {
+      "source": "e817f3755e7c0a1fc409",
+      "target": "3610982910baf4447267",
+      "type": "NoFilter"
+    }
+  ]
+}

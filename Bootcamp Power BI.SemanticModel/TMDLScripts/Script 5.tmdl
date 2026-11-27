@@ -1,0 +1,20 @@
+createOrReplace
+	ref table fact_sales
+		measure 'Net Sales Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) )
+			formatString: \$#,0
+		measure 'PY Net Sales Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 VAR _py = CALCULATETABLE ( VALUES ( dim_date[PY Date] ), REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ), TREATAS ( _py, dim_date[Calendar Date] ) ) )
+			formatString: \$#,0
+		measure 'YoY Net Sales Running Total' = IF ( ISBLANK ( [Net Sales Running Total] ) || ISBLANK ( [PY Net Sales Running Total] ), BLANK (), [Net Sales Running Total] - [PY Net Sales Running Total] )
+			formatString: \$#,0
+		measure 'YoY % Net Sales Running Total' = DIVIDE ( [YoY Net Sales Running Total], [PY Net Sales Running Total] )
+			formatString: +0.0%;-0.0%;0.0%
+		measure 'Units Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Units], REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) )
+			formatString: #,0
+		measure 'PY Units Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 VAR _py = CALCULATETABLE ( VALUES ( dim_date[PY Date] ), REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Units], REMOVEFILTERS ( dim_date ), TREATAS ( _py, dim_date[Calendar Date] ) ) )
+			formatString: #,0
+		measure 'YoY Units Running Total' = IF ( ISBLANK ( [Units Running Total] ) || ISBLANK ( [PY Units Running Total] ), BLANK (), [Units Running Total] - [PY Units Running Total] )
+			formatString: #,0
+		measure 'YoY % Units Running Total' = DIVIDE ( [YoY Units Running Total], [PY Units Running Total] )
+			formatString: +0.0%;-0.0%;0.0%
+		measure 'RT Net Sales YoY Color' = VAR _v = [YoY Net Sales Running Total] RETURN IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0, "#2E7D32", "#C62828" ) )
+		measure 'RT Units YoY Color' = VAR _v = [YoY Units Running Total] RETURN IF ( ISBLANK ( _v ), BLANK (), IF ( _v >= 0, "#2E7D32", "#C62828" ) )

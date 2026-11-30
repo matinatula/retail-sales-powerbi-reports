@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "46884b08364c813380d0",
   "position": {
-    "x": 770,
-    "y": 145,
-    "z": 17000,
-    "height": 92.5,
+    "x": 0,
+    "y": 0,
+    "z": 20000,
+    "height": 76,
     "width": 240,
-    "tabOrder": 17000
+    "tabOrder": 20000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -34,7 +34,6 @@
         }
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "fillCustom": [
         {
@@ -76,6 +75,29 @@
           },
           "selector": {
             "id": "default"
+          }
+        }
+      ],
+      "value": [
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPrecision": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "fact_sales.Card ABV"
           }
         }
       ]
@@ -125,6 +147,8 @@
           }
         }
       ]
-    }
-  }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "9abb76384e13d5ec4f61"
 }

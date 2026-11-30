@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "72bc0a95df8789642c5d",
   "position": {
-    "x": 520,
-    "y": 145,
-    "z": 38000,
+    "x": 0,
+    "y": 0,
+    "z": 31000,
     "height": 3,
     "width": 240,
-    "tabOrder": 38000
+    "tabOrder": 32000
   },
   "visual": {
     "visualType": "shape",
@@ -107,5 +107,6 @@
     },
     "drillFilterOtherVisuals": true
   },
+  "parentGroupName": "c727440ba641880fbcdf",
   "howCreated": "InsertVisualButton"
 }

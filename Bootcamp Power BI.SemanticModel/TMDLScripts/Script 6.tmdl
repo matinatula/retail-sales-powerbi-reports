@@ -1,0 +1,22 @@
+createOrReplace
+
+	ref table fact_sales
+
+		measure 'Net Sales' = [Gross Sales] - [Discount]
+			formatString: #,0
+		measure 'PY Net Sales' = IF ( ISBLANK ( [PY Gross Sales] ), BLANK (), [PY Gross Sales] - [PY Discount] )
+			formatString: #,0
+		measure 'Net Sales YoY' = IF ( ISBLANK ( [PY Net Sales] ), BLANK (), [Net Sales] - [PY Net Sales] )
+			formatString: #,0
+		measure ABV = DIVIDE ( [Net Sales], [Transactioncount] )
+			formatString: #,0.0
+		measure 'PY ABV' = DIVIDE ( [PY Net Sales], [PY Transactioncount] )
+			formatString: #,0.0
+		measure 'ABV YoY' = IF ( ISBLANK ( [PY ABV] ), BLANK (), [ABV] - [PY ABV] )
+			formatString: #,0.0
+		measure 'Net Sales Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) )
+			formatString: #,0
+		measure 'PY Net Sales Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 VAR _py = CALCULATETABLE ( VALUES ( dim_date[PY Date] ), REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ), TREATAS ( _py, dim_date[Calendar Date] ) ) )
+			formatString: #,0
+		measure 'YoY Net Sales Running Total' = IF ( ISBLANK ( [Net Sales Running Total] ) || ISBLANK ( [PY Net Sales Running Total] ), BLANK (), [Net Sales Running Total] - [PY Net Sales Running Total] )
+			formatString: #,0

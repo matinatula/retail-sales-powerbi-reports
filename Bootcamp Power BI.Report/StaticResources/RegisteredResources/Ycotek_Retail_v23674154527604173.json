@@ -651,7 +651,7 @@
                 "color": "#003C46"
               }
             },
-            "fontSize": 11,
+            "fontSize": 9,
             "bold": true
           }
         ],
@@ -662,12 +662,12 @@
                 "color": "#003C46"
               }
             },
-            "fontSize": 10
+            "fontSize": 9
           }
         ],
         "values": [
           {
-            "fontSize": 10,
+            "fontSize": 9,
             "fontColorPrimary": {
               "solid": {
                 "color": "#1F2D33"
@@ -701,7 +701,7 @@
                 "color": "#003C46"
               }
             },
-            "fontSize": 11,
+            "fontSize": 9,
             "bold": true
           }
         ],
@@ -712,12 +712,12 @@
                 "color": "#003C46"
               }
             },
-            "fontSize": 10
+            "fontSize": 9
           }
         ],
         "values": [
           {
-            "fontSize": 10,
+            "fontSize": 9,
             "fontColorPrimary": {
               "solid": {
                 "color": "#1F2D33"

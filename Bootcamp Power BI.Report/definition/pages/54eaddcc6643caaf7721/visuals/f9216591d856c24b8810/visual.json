@@ -83,21 +83,6 @@
                       "Entity": "fact_sales"
                     }
                   },
-                  "Property": "YoY Units Running Total"
-                }
-              },
-              "queryRef": "fact_sales.YoY Units Running Total",
-              "nativeQueryRef": "YoY Run Tot",
-              "displayName": "YoY"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fact_sales"
-                    }
-                  },
                   "Property": "YoY % Units Running Total"
                 }
               },
@@ -128,36 +113,6 @@
     },
     "objects": {
       "values": [
-        {
-          "properties": {
-            "fontColor": {
-              "solid": {
-                "color": {
-                  "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fact_sales"
-                        }
-                      },
-                      "Property": "RT Units YoY Color"
-                    }
-                  }
-                }
-              }
-            }
-          },
-          "selector": {
-            "data": [
-              {
-                "dataViewWildcard": {
-                  "matchingOption": 1
-                }
-              }
-            ],
-            "metadata": "fact_sales.YoY Units Running Total"
-          }
-        },
         {
           "properties": {
             "fontColor": {
@@ -270,20 +225,6 @@
             }
           },
           "selector": {
-            "metadata": "fact_sales.YoY Units Running Total"
-          }
-        },
-        {
-          "properties": {
-            "value": {
-              "expr": {
-                "Literal": {
-                  "Value": "88D"
-                }
-              }
-            }
-          },
-          "selector": {
             "metadata": "fact_sales.YoY % Units Running Total"
           }
         }
@@ -308,7 +249,37 @@
                   "Value": "3D"
                 }
               }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Right'"
+                }
+              }
             }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "styleHeader": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "dim_date.Calendar Date"
           }
         }
       ]
@@ -328,6 +299,40 @@
               "expr": {
                 "Literal": {
                   "Value": "'Units – Running Total'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "7D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "bottom": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

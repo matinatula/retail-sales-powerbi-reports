@@ -14,8 +14,8 @@ table fact_sales
 		lineageTag: 443e80e2-41ac-4378-a31a-4d740bfd1aff
 
 	measure 'Net Sales' = [Gross Sales] - [Discount]
-		formatString: \$#,0
-		lineageTag: 058cad51-fa37-4d4f-9bac-5bbb8c945a53
+		formatString: #,0
+		lineageTag: af8a747a-75c3-4bea-9a9f-ef7de5ae005b
 
 	measure Units = SUM ( fact_sales[Units Qty] )
 		formatString: #,0
@@ -30,8 +30,8 @@ table fact_sales
 		lineageTag: d4947929-e6a2-4b12-ba51-82930814e420
 
 	measure ABV = DIVIDE ( [Net Sales], [Transactioncount] )
-		formatString: \$#,0
-		lineageTag: ca2833bd-3f90-4a72-8764-42adab52d3a2
+		formatString: #,0.0
+		lineageTag: e60b722e-2645-4d80-8778-87e4ee7d4a20
 
 	measure UPT = DIVIDE ( [Units], [Transactioncount] )
 		formatString: 0.00
@@ -103,12 +103,12 @@ table fact_sales
 		lineageTag: 0913c36b-d33c-48d0-8c32-e94b93aad69e
 
 	measure 'PY Net Sales' = IF ( ISBLANK ( [PY Gross Sales] ), BLANK (), [PY Gross Sales] - [PY Discount] )
-		formatString: \$#,0
-		lineageTag: 5e536a2d-642c-4f66-80c9-8cead8ba73e5
+		formatString: #,0
+		lineageTag: 1ff58153-f826-4d2e-9c6a-9aca2ae2a9fb
 
 	measure 'PY ABV' = DIVIDE ( [PY Net Sales], [PY Transactioncount] )
-		formatString: \$#,0
-		lineageTag: d755e1dd-dd91-4a85-b823-ab5a6b6d7892
+		formatString: #,0.0
+		lineageTag: 05abd5f4-60f2-4765-a16b-bfc276764b17
 
 	measure 'PY UPT' = DIVIDE ( [PY Units], [PY Transactioncount] )
 		formatString: 0.00
@@ -123,8 +123,8 @@ table fact_sales
 		lineageTag: 4878f4c2-4fda-4054-a8d8-d4325ee73c61
 
 	measure 'Net Sales YoY' = IF ( ISBLANK ( [PY Net Sales] ), BLANK (), [Net Sales] - [PY Net Sales] )
-		formatString: \$#,0
-		lineageTag: 79127e27-464b-4cd7-9861-611fd047f4c6
+		formatString: #,0
+		lineageTag: 71b0b701-2024-4b06-87e4-4f4cb13e7d19
 
 	measure 'Net Sales YoY %' = DIVIDE ( [Net Sales YoY], [PY Net Sales] )
 		formatString: \▲ +0.0%;\▼ -0.0%;0.0%
@@ -147,8 +147,8 @@ table fact_sales
 		lineageTag: c77aa14b-49d5-4493-8537-a04712636341
 
 	measure 'ABV YoY' = IF ( ISBLANK ( [PY ABV] ), BLANK (), [ABV] - [PY ABV] )
-		formatString: \$#,0
-		lineageTag: 528367f0-30a8-44a4-826a-16789f3c441a
+		formatString: #,0.0
+		lineageTag: 765c11e2-ba5f-403b-a908-c3b96df38bbb
 
 	measure 'ABV YoY %' = DIVIDE ( [ABV YoY], [PY ABV] )
 		formatString: \▲ +0.0%;\▼ -0.0%;0.0%
@@ -167,7 +167,7 @@ table fact_sales
 		lineageTag: 6667ec4e-fc02-4fbf-94d5-b42a77265cce
 
 	measure 'Card Net Sales' = VAR _q = [Selected Quarter] RETURN CALCULATE ( [Net Sales], dim_date[Year Quarter] = _q )
-		formatString: \$#,0
+		formatString: 0.00
 		lineageTag: c7d06537-3feb-4c22-a1c3-43b2a88a0e9d
 
 	measure 'Card Net Sales YoY %' = VAR _q = [Selected Quarter] RETURN CALCULATE ( [Net Sales YoY %], dim_date[Year Quarter] = _q )
@@ -175,7 +175,7 @@ table fact_sales
 		lineageTag: 305283ec-0fcd-41dd-b81f-188ba728e60c
 
 	measure 'Card Units' = VAR _q = [Selected Quarter] RETURN CALCULATE ( [Units], dim_date[Year Quarter] = _q )
-		formatString: #,0
+		formatString: #,0.0
 		lineageTag: 757bbc40-16ae-4ce5-9c4c-fee7174c918d
 
 	measure 'Card Units YoY %' = VAR _q = [Selected Quarter] RETURN CALCULATE ( [Units YoY %], dim_date[Year Quarter] = _q )
@@ -186,12 +186,14 @@ table fact_sales
 		formatString: #,0
 		lineageTag: 6818851a-1d65-4acc-94ae-e3fd86aff5d7
 
+		annotation PBI_FormatHint = {"isDecimal":true}
+
 	measure 'Card Transactioncount YoY %' = VAR _q = [Selected Quarter] RETURN CALCULATE ( [Transactioncount YoY %], dim_date[Year Quarter] = _q )
 		formatString: \▲ +0.0% \Y\o\Y;\▼ -0.0% \Y\o\Y;0.0%
 		lineageTag: bf20baca-c000-46bb-88d5-c4df75ce1328
 
 	measure 'Card ABV' = VAR _q = [Selected Quarter] RETURN CALCULATE ( [ABV], dim_date[Year Quarter] = _q )
-		formatString: \$#,0
+		formatString: 0.0
 		lineageTag: dc9018e3-8ef8-4c68-9f9f-db3e23b21656
 
 	measure 'Card ABV YoY %' = VAR _q = [Selected Quarter] RETURN CALCULATE ( [ABV YoY %], dim_date[Year Quarter] = _q )
@@ -199,8 +201,9 @@ table fact_sales
 		lineageTag: 63edfc3d-e5d7-4c3e-9335-d47a8f10221a
 
 	measure 'Card Discount %' = VAR _q = [Selected Quarter] RETURN CALCULATE ( [Discount %], dim_date[Year Quarter] = _q )
-		formatString: 0.0%
 		lineageTag: 1e2886bf-da52-4baa-adb3-e98bff67c661
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Card Discount % YoY pts' = VAR _q = [Selected Quarter] RETURN CALCULATE ( [Discount % YoY pts], dim_date[Year Quarter] = _q )
 		formatString: \▲ +0.0 \p\t\s \Y\o\Y;\▼ -0.0 \p\t\s \Y\o\Y;0.0 \p\t\s
@@ -225,16 +228,16 @@ table fact_sales
 		lineageTag: 50d53bb7-a1ff-44c8-a91d-76346eda3da6
 
 	measure 'Net Sales Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) )
-		formatString: \$#,0
-		lineageTag: ecdd8243-e047-4bc7-aeac-2b4a24c20372
+		formatString: #,0
+		lineageTag: b903e2c6-6ad3-4123-a10b-4e53490a87ca
 
 	measure 'PY Net Sales Running Total' = VAR _start = [Quarter Start] VAR _d = _start + MAX ( dim_date[Day of Quarter] ) - 1 VAR _py = CALCULATETABLE ( VALUES ( dim_date[PY Date] ), REMOVEFILTERS ( dim_date ), dim_date[Calendar Date] >= _start, dim_date[Calendar Date] <= _d ) RETURN IF ( _d > [Quarter End] || _d > [Last Trading Date], BLANK (), CALCULATE ( [Net Sales], REMOVEFILTERS ( dim_date ), TREATAS ( _py, dim_date[Calendar Date] ) ) )
-		formatString: \$#,0
-		lineageTag: c302607d-e565-4b97-a8fb-4033bef7248e
+		formatString: #,0
+		lineageTag: ae6a6744-741a-408b-a211-b2729460155e
 
 	measure 'YoY Net Sales Running Total' = IF ( ISBLANK ( [Net Sales Running Total] ) || ISBLANK ( [PY Net Sales Running Total] ), BLANK (), [Net Sales Running Total] - [PY Net Sales Running Total] )
-		formatString: \$#,0
-		lineageTag: 41ba6947-4244-41bc-9f53-f2dff34bec4b
+		formatString: #,0
+		lineageTag: d10d1215-d3cc-4da9-b82e-54621440c09c
 
 	measure 'YoY % Net Sales Running Total' = DIVIDE ( [YoY Net Sales Running Total], [PY Net Sales Running Total] )
 		formatString: +0.0%;-0.0%;0.0%

@@ -28,8 +28,8 @@
               },
               "queryRef": "dim_date.Day of Quarter",
               "nativeQueryRef": "Day of quarter",
-              "displayName": "Day of quarter",
-              "active": true
+              "active": true,
+              "displayName": "Day of quarter"
             }
           ]
         },
@@ -189,6 +189,53 @@
                   "Value": "'Day of quarter'"
                 }
               }
+            },
+            "gridlineShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "legend": [
+        {
+          "properties": {
+            "legendMarkerRendering": {
+              "expr": {
+                "Literal": {
+                  "Value": "'lineOnly'"
+                }
+              }
+            },
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "showAxisTitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "titleText": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Net Sales (M)'"
+                }
+              }
             }
           }
         }
@@ -209,6 +256,19 @@
               "expr": {
                 "Literal": {
                   "Value": "'Running Total – Net Sales (CY vs PY)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }

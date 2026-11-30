@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
   "name": "b0b3c7d4067c4ce6fff2",
   "position": {
-    "x": 270,
-    "y": 237,
-    "z": 12000,
-    "height": 37.5,
+    "x": 0,
+    "y": 73,
+    "z": 24000,
+    "height": 30,
     "width": 240,
-    "tabOrder": 12000
+    "tabOrder": 1000
   },
   "visual": {
     "visualType": "cardVisual",
@@ -133,7 +133,6 @@
         }
       ]
     },
-    "drillFilterOtherVisuals": true,
     "visualContainerObjects": {
       "background": [
         {
@@ -179,6 +178,8 @@
           }
         }
       ]
-    }
-  }
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "parentGroupName": "24d795e4e1d0ec08c0d9"
 }
